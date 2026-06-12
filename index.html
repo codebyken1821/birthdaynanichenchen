@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday nani ChenChen</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#000;
+}
+
+/* PAGE 1 */
+#page1{
+    position:fixed;
+    inset:0;
+}
+
+#page1 .bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.title{
+    color:white;
+    font-size:3rem;
+    margin-bottom:20px;
+    animation:glow 2s infinite alternate;
+}
+
+.subtitle{
+    color:white;
+    margin-bottom:30px;
+    font-size:1.1rem;
+}
+
+.open-btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff4f81;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,79,129,.6);
+    transition:.3s;
+}
+
+.open-btn:hover{
+    transform:scale(1.1);
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #ff4f81;
+    }
+    to{
+        text-shadow:0 0 35px #ff4f81,
+                    0 0 60px #ff4f81;
+    }
+}
+
+/* HEARTS */
+.heart{
+    position:absolute;
+    color:#ff5c8a;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+/* PAGE 2 */
+#page2{
+    position:fixed;
+    inset:0;
+    background-image:url("back.jpg");
+    background-size:cover;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+    overflow:auto;
+}
+
+.photo-card{
+    width:260px;
+    background:white;
+    padding:10px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    animation:floatCard 3s ease-in-out infinite;
+}
+
+.photo-card img{
+    width:100%;
+    border-radius:10px;
+}
+
+@keyframes floatCard{
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+.letter{
+    margin-top:20px;
+    background:white;
+    width:100%;
+    max-width:500px;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.letter h2{
+    color:#ff4f81;
+    margin-bottom:15px;
+}
+
+#typing{
+    line-height:1.8;
+    color:#444;
+}
+
+.gallery{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    
+}
+
+.gallery img{
+    width: 320px;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: ;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+
+    <!-- CHANGE THIS IMAGE -->
+    <img src="flower.jpg" class="bg">
+
+    <div class="overlay">
+        <h1 class="title">Happy Birthday mahal❤️</h1>
+        <p class="subtitle">more birthday to come</p>
+
+        <button class="open-btn" onclick="openLetter()">
+            💌 Open
+        </button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+
+    <!-- CHANGE THIS IMAGE -->
+    
+  <div class="gallery">
+    <img src="photo.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+</div>
+    
+    
+
+    <div class="letter">
+        <h2>To My Beautiful Enemy ❤️</h2>
+        <p id="typing"></p>
+    </div>
+
+</div>
+
+<script>
+
+/* Floating Hearts */
+for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(20+Math.random()*25)+"px";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    heart.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(heart);
+}
+
+const message = `
+Happy Birthday, my beautiful enemy! ❤️
+
+I hope you achieve all your dreams and goals in life.
+
+May every challenge make you stronger,
+every failure teach you something valuable,
+and every success bring you happiness.
+
+Thank you for being part of my life.
+
+Always keep smiling, stay healthy,
+and never stop believing in yourself.
+
+Enjoy your special day.
+Happy Birthday! 🎂✨
+`;
+
+let i=0;
+
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("typing").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter,40);
+    }
+}
+
+function openLetter(){
+    document.getElementById("page1").style.display="none";
+    document.getElementById("page2").style.display="flex";
+    typeWriter();
+}
+
+</script>
+
+</body>
+</html>
